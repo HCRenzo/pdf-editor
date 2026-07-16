@@ -1,0 +1,79 @@
+import { Dropzone } from "./components/Dropzone";
+import { PageGrid } from "./components/PageGrid";
+import { Toolbar } from "./components/Toolbar";
+import { usePdfEditor } from "./features/pdf-editor/usePdfEditor";
+
+function App() {
+  const {
+    sources,
+    pages,
+    selectedIds,
+    isProcessing,
+    error,
+    hasDocument,
+    openDocument,
+    addPages,
+    removePages,
+    removePage,
+    reorderPages,
+    toggleSelection,
+    reset,
+    exportAndDownload,
+  } = usePdfEditor();
+
+  return (
+    <div className="min-h-full">
+      <header className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-4">
+          <h1 className="text-xl font-semibold text-slate-800">Editor de PDF</h1>
+          <p className="text-sm text-slate-500">
+            Convierte, reordena, agrega y quita páginas — todo en tu navegador.
+          </p>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 py-8">
+        {error && (
+          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+
+        {!hasDocument ? (
+          <div className="flex justify-center">
+            <Dropzone onFile={openDocument} disabled={isProcessing} />
+          </div>
+        ) : (
+          <div className="flex flex-col gap-4">
+            <Toolbar
+              selectedCount={selectedIds.size}
+              isProcessing={isProcessing}
+              onAddFile={addPages}
+              onRemoveSelected={() => removePages(selectedIds)}
+              onExport={() => exportAndDownload()}
+              onReset={reset}
+            />
+            <PageGrid
+              pages={pages}
+              sources={sources}
+              selectedIds={selectedIds}
+              onReorder={reorderPages}
+              onToggleSelect={toggleSelection}
+              onRemove={removePage}
+            />
+          </div>
+        )}
+
+        {isProcessing && (
+          <div className="fixed inset-0 flex items-center justify-center bg-black/20">
+            <div className="rounded-lg bg-white px-6 py-4 text-sm font-medium text-slate-700 shadow-lg">
+              Procesando…
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default App;

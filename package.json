@@ -1,0 +1,34 @@
+{
+  "name": "pdf-editor",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Editor de PDF local: convierte Word a PDF y reordena, agrega o quita páginas, todo en tu navegador.",
+  "license": "MIT",
+  "author": "Renzo Hidalgo",
+  "homepage": "https://github.com/HCRenzo/pdf-editor#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HCRenzo/pdf-editor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HCRenzo/pdf-editor/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c green,blue \"npm run dev -w apps/server\" \"npm run dev -w apps/web\"",
+    "dev:web": "npm run dev -w apps/web",
+    "dev:server": "npm run dev -w apps/server",
+    "build": "npm run build -w apps/web && npm run build -w apps/server",
+    "typecheck": "npm run typecheck -w apps/web && npm run typecheck -w apps/server",
+    "lint": "npm run lint -w apps/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
