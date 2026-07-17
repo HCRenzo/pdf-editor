@@ -5,8 +5,11 @@ export interface DocumentSource {
   pageCount: number;
 }
 
+export type Rotation = 0 | 90 | 180 | 270;
+
 export interface PageRef {
   id: string;
   sourceId: string;
   sourcePageIndex: number;
+  rotation: Rotation;
 }

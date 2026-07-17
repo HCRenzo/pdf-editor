@@ -1,4 +1,4 @@
-import { PDFDocument } from "pdf-lib";
+import { PDFDocument, degrees } from "pdf-lib";
 import type { DocumentSource, PageRef } from "./types";
 
 export async function loadSource(name: string, bytes: Uint8Array): Promise<DocumentSource> {
@@ -16,6 +16,7 @@ export function pageRefsForSource(source: DocumentSource): PageRef[] {
     id: crypto.randomUUID(),
     sourceId: source.id,
     sourcePageIndex: pageIndex,
+    rotation: 0,
   }));
 }
 
@@ -43,6 +44,10 @@ export async function exportPdf(
     }
 
     const [copiedPage] = await outDoc.copyPages(srcDoc, [ref.sourcePageIndex]);
+    if (ref.rotation !== 0) {
+      const baseAngle = copiedPage.getRotation().angle;
+      copiedPage.setRotation(degrees((baseAngle + ref.rotation) % 360));
+    }
     outDoc.addPage(copiedPage);
   }
 

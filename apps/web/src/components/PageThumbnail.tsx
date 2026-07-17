@@ -29,7 +29,7 @@ export function PageThumbnail({
   useEffect(() => {
     if (!source) return;
     let cancelled = false;
-    renderPageThumbnail(source.id, source.bytes, page.sourcePageIndex)
+    renderPageThumbnail(source.id, source.bytes, page.sourcePageIndex, page.rotation)
       .then((dataUrl) => {
         if (!cancelled) setThumbnail(dataUrl);
       })
@@ -39,7 +39,7 @@ export function PageThumbnail({
     return () => {
       cancelled = true;
     };
-  }, [source, page.sourcePageIndex]);
+  }, [source, page.sourcePageIndex, page.rotation]);
 
   const style = {
     transform: CSS.Transform.toString(transform),

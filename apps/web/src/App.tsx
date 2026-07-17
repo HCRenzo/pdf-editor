@@ -16,6 +16,7 @@ function App() {
     removePages,
     removePage,
     reorderPages,
+    rotatePages,
     toggleSelection,
     reset,
     exportAndDownload,
@@ -24,7 +25,7 @@ function App() {
   return (
     <div className="min-h-full">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-4">
+        <div className="mx-auto max-w-7xl px-4 py-4">
           <h1 className="text-xl font-semibold text-slate-800">Editor de PDF</h1>
           <p className="text-sm text-slate-500">
             Convierte, reordena, agrega y quita páginas — todo en tu navegador.
@@ -32,7 +33,7 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8">
+      <main className="mx-auto max-w-7xl px-4 py-8">
         {error && (
           <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {error}
@@ -44,23 +45,28 @@ function App() {
             <Dropzone onFile={openDocument} disabled={isProcessing} />
           </div>
         ) : (
-          <div className="flex flex-col gap-4">
-            <Toolbar
-              selectedCount={selectedIds.size}
-              isProcessing={isProcessing}
-              onAddFile={addPages}
-              onRemoveSelected={() => removePages(selectedIds)}
-              onExport={() => exportAndDownload()}
-              onReset={reset}
-            />
-            <PageGrid
-              pages={pages}
-              sources={sources}
-              selectedIds={selectedIds}
-              onReorder={reorderPages}
-              onToggleSelect={toggleSelection}
-              onRemove={removePage}
-            />
+          <div className="flex flex-col gap-4 md:flex-row md:items-start">
+            <div className="md:sticky md:top-8 md:shrink-0">
+              <Toolbar
+                selectedCount={selectedIds.size}
+                isProcessing={isProcessing}
+                onAddFile={addPages}
+                onRemoveSelected={() => removePages(selectedIds)}
+                onRotateSelected={() => rotatePages(selectedIds, 90)}
+                onExport={() => exportAndDownload()}
+                onReset={reset}
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <PageGrid
+                pages={pages}
+                sources={sources}
+                selectedIds={selectedIds}
+                onReorder={reorderPages}
+                onToggleSelect={toggleSelection}
+                onRemove={removePage}
+              />
+            </div>
           </div>
         )}
 

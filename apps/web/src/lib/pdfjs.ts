@@ -21,17 +21,19 @@ export async function renderPageThumbnail(
   sourceId: string,
   bytes: Uint8Array,
   pageIndex: number,
+  rotation = 0,
   maxWidth = 220
 ): Promise<string> {
-  const cacheKey = `${sourceId}:${pageIndex}:${maxWidth}`;
+  const cacheKey = `${sourceId}:${pageIndex}:${rotation}:${maxWidth}`;
   const cached = thumbnailCache.get(cacheKey);
   if (cached) return cached;
 
   const pdf = await getPdfDocument(sourceId, bytes);
   const page = await pdf.getPage(pageIndex + 1); // pdf.js pages are 1-indexed
-  const baseViewport = page.getViewport({ scale: 1 });
+  const totalRotation = (page.rotate + rotation) % 360;
+  const baseViewport = page.getViewport({ scale: 1, rotation: totalRotation });
   const scale = maxWidth / baseViewport.width;
-  const viewport = page.getViewport({ scale });
+  const viewport = page.getViewport({ scale, rotation: totalRotation });
 
   const canvas = document.createElement("canvas");
   canvas.width = viewport.width;

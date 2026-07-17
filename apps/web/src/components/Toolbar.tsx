@@ -5,6 +5,7 @@ interface ToolbarProps {
   isProcessing: boolean;
   onAddFile: (file: File) => void;
   onRemoveSelected: () => void;
+  onRotateSelected: () => void;
   onExport: () => void;
   onReset: () => void;
 }
@@ -16,18 +17,19 @@ export function Toolbar({
   isProcessing,
   onAddFile,
   onRemoveSelected,
+  onRotateSelected,
   onExport,
   onReset,
 }: ToolbarProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
+    <div className="flex w-full flex-col gap-2 rounded-lg border border-slate-200 bg-white p-3 shadow-sm md:w-56">
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={isProcessing}
-        className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+        className="w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
       >
         + Agregar hojas
       </button>
@@ -45,19 +47,29 @@ export function Toolbar({
 
       <button
         type="button"
+        onClick={onRotateSelected}
+        disabled={isProcessing || selectedCount === 0}
+        className="w-full rounded-md bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200 disabled:opacity-50"
+        title="Girar 90° las páginas seleccionadas"
+      >
+        ⟳ Rotar seleccionadas{selectedCount > 0 ? ` (${selectedCount})` : ""}
+      </button>
+
+      <button
+        type="button"
         onClick={onRemoveSelected}
         disabled={isProcessing || selectedCount === 0}
-        className="rounded-md bg-red-100 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-200 disabled:opacity-50"
+        className="w-full rounded-md bg-red-100 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-200 disabled:opacity-50"
       >
         Quitar seleccionadas{selectedCount > 0 ? ` (${selectedCount})` : ""}
       </button>
 
-      <div className="ml-auto flex items-center gap-3">
+      <div className="mt-2 flex flex-col gap-2 border-t border-slate-200 pt-3">
         <button
           type="button"
           onClick={onReset}
           disabled={isProcessing}
-          className="rounded-md px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-50"
+          className="w-full rounded-md px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-50"
         >
           Nuevo documento
         </button>
@@ -65,7 +77,7 @@ export function Toolbar({
           type="button"
           onClick={onExport}
           disabled={isProcessing}
-          className="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
+          className="w-full rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
         >
           Descargar PDF
         </button>
