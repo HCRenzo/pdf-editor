@@ -80,12 +80,17 @@ export function PageThumbnail({
         )}
       </div>
 
-      <label className="mt-2 flex w-full items-center justify-between text-xs text-slate-500">
-        <span className="flex items-center gap-1">
+      <div className="mt-2 flex w-full flex-col gap-0.5">
+        <label className="flex items-center gap-1 text-xs text-slate-500">
           <input type="checkbox" checked={selected} onChange={() => onToggleSelect(page.id)} />
           Pág. {index + 1}
-        </span>
-      </label>
+        </label>
+        {source && (
+          <span className="truncate text-[11px] text-slate-400" title={source.name}>
+            {source.name}
+          </span>
+        )}
+      </div>
     </div>
   );
 }

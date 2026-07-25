@@ -38,15 +38,26 @@ export function usePdfEditor() {
     }
   }, []);
 
-  const addPages = useCallback(async (file: File) => {
+  const addPages = useCallback(async (files: FileList | File[]) => {
+    const fileList = Array.from(files);
+    if (fileList.length === 0) return;
+
     setError(null);
     setIsProcessing(true);
+    const failed: string[] = [];
     try {
-      const { source, refs } = await ingestFile(file);
-      setSources((prev) => new Map(prev).set(source.id, source));
-      setPages((prev) => [...prev, ...refs]);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "No se pudo agregar el archivo.");
+      for (const file of fileList) {
+        try {
+          const { source, refs } = await ingestFile(file);
+          setSources((prev) => new Map(prev).set(source.id, source));
+          setPages((prev) => [...prev, ...refs]);
+        } catch {
+          failed.push(file.name);
+        }
+      }
+      if (failed.length > 0) {
+        setError(`No se pudo agregar: ${failed.join(", ")}`);
+      }
     } finally {
       setIsProcessing(false);
     }

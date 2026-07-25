@@ -3,7 +3,7 @@ import { useRef } from "react";
 interface ToolbarProps {
   selectedCount: number;
   isProcessing: boolean;
-  onAddFile: (file: File) => void;
+  onAddFile: (files: FileList) => void;
   onRemoveSelected: () => void;
   onRotateSelected: () => void;
   onExport: () => void;
@@ -37,10 +37,11 @@ export function Toolbar({
         ref={inputRef}
         type="file"
         accept={ACCEPTED}
+        multiple
         className="hidden"
         onChange={(event) => {
-          const file = event.target.files?.[0];
-          if (file) onAddFile(file);
+          const files = event.target.files;
+          if (files && files.length > 0) onAddFile(files);
           event.target.value = "";
         }}
       />
