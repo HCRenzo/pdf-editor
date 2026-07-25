@@ -67,11 +67,17 @@ disponible.
 
 1. Arrastra o selecciona un `.pdf`, `.doc` o `.docx` para abrirlo.
 2. Reordena páginas arrastrando las miniaturas.
-3. **+ Agregar hojas**: suma páginas de otro PDF/Word al final del
-   documento.
-4. **Quitar seleccionadas**: marca páginas con el checkbox (o usa la ✕ de
+3. **+ Agregar hojas**: suma páginas de uno o varios PDF/Word (podés
+   seleccionar varios archivos a la vez) al final del documento. Cada
+   miniatura muestra de qué archivo original proviene.
+4. **⟳ Rotar seleccionadas**: gira 90° las páginas marcadas con el
+   checkbox.
+5. **Quitar seleccionadas**: marca páginas con el checkbox (o usa la ✕ de
    cada miniatura) y elimínalas.
-5. **Descargar PDF**: exporta el resultado final.
+6. **Descargar PDF**: exporta el resultado final.
+
+Todas las acciones viven en una barra lateral fija (sticky), así siguen a
+mano aunque tengas muchas páginas y hayas hecho scroll hacia abajo.
 
 ## Scripts
 
