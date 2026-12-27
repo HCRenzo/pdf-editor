@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Dropzone } from "./components/Dropzone";
 import { PageGrid } from "./components/PageGrid";
+import { TextEditorModal } from "./components/TextEditorModal";
 import { Toolbar } from "./components/Toolbar";
 import { usePdfEditor } from "./features/pdf-editor/usePdfEditor";
 
@@ -17,10 +19,16 @@ function App() {
     removePage,
     reorderPages,
     rotatePages,
+    setPageTextEdits,
     toggleSelection,
     reset,
     exportAndDownload,
   } = usePdfEditor();
+  const [editingPageId, setEditingPageId] = useState<string | null>(null);
+
+  const editingIndex = pages.findIndex((page) => page.id === editingPageId);
+  const editingPage = editingIndex >= 0 ? pages[editingIndex] : null;
+  const editingSource = editingPage ? sources.get(editingPage.sourceId) : undefined;
 
   return (
     <div className="min-h-full">
@@ -28,7 +36,7 @@ function App() {
         <div className="mx-auto max-w-7xl px-4 py-4">
           <h1 className="text-xl font-semibold text-slate-800">Editor de PDF</h1>
           <p className="text-sm text-slate-500">
-            Convierte, reordena, agrega y quita páginas — todo en tu navegador.
+            Convierte, edita texto, reordena, agrega y quita páginas — todo en tu navegador.
           </p>
         </div>
       </header>
@@ -53,6 +61,7 @@ function App() {
                 onAddFile={addPages}
                 onRemoveSelected={() => removePages(selectedIds)}
                 onRotateSelected={() => rotatePages(selectedIds, 90)}
+                onEditText={() => setEditingPageId([...selectedIds][0] ?? null)}
                 onExport={() => exportAndDownload()}
                 onReset={reset}
               />
@@ -65,9 +74,24 @@ function App() {
                 onReorder={reorderPages}
                 onToggleSelect={toggleSelection}
                 onRemove={removePage}
+                onEditText={setEditingPageId}
               />
             </div>
           </div>
+        )}
+
+        {editingPage && editingSource && (
+          <TextEditorModal
+            key={editingPage.id}
+            page={editingPage}
+            pageNumber={editingIndex + 1}
+            source={editingSource}
+            onSave={(edits) => {
+              setPageTextEdits(editingPage.id, edits);
+              setEditingPageId(null);
+            }}
+            onClose={() => setEditingPageId(null)}
+          />
         )}
 
         {isProcessing && (

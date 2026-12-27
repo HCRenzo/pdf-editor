@@ -11,6 +11,7 @@ interface PageThumbnailProps {
   selected: boolean;
   onToggleSelect: (id: string) => void;
   onRemove: (id: string) => void;
+  onEditText: (id: string) => void;
 }
 
 export function PageThumbnail({
@@ -20,6 +21,7 @@ export function PageThumbnail({
   selected,
   onToggleSelect,
   onRemove,
+  onEditText,
 }: PageThumbnailProps) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: page.id,
@@ -62,6 +64,24 @@ export function PageThumbnail({
       >
         ×
       </button>
+
+      <button
+        type="button"
+        onClick={() => onEditText(page.id)}
+        className="absolute -left-2 -top-2 z-10 hidden h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs text-white shadow group-hover:flex"
+        title="Editar texto"
+      >
+        ✎
+      </button>
+
+      {page.textEdits.length > 0 && (
+        <span
+          className="absolute right-3 top-3 rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-medium text-white shadow"
+          title="Cambios de texto en esta página"
+        >
+          ✎ {page.textEdits.length}
+        </span>
+      )}
 
       <div
         {...attributes}
