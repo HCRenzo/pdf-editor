@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { arrayMove } from "@dnd-kit/sortable";
 import { resolveToPdfBytes } from "../document-import/resolveToPdfBytes";
 import { exportPdf, loadSource, pageRefsForSource } from "./pdfEngine";
-import type { DocumentSource, PageRef, Rotation } from "./types";
+import type { DocumentSource, PageRef, Rotation, TextEdit } from "./types";
 
 function normalizeRotation(degrees: number): Rotation {
   const normalized = ((degrees % 360) + 360) % 360;
@@ -99,6 +99,10 @@ export function usePdfEditor() {
     );
   }, []);
 
+  const setPageTextEdits = useCallback((pageId: string, textEdits: TextEdit[]) => {
+    setPages((prev) => prev.map((page) => (page.id === pageId ? { ...page, textEdits } : page)));
+  }, []);
+
   const toggleSelection = useCallback((id: string) => {
     setSelectedIds((prev) => {
       const next = new Set(prev);
@@ -150,6 +154,7 @@ export function usePdfEditor() {
     removePage,
     reorderPages,
     rotatePages,
+    setPageTextEdits,
     toggleSelection,
     reset,
     exportAndDownload,

@@ -6,6 +6,7 @@ interface ToolbarProps {
   onAddFile: (files: FileList) => void;
   onRemoveSelected: () => void;
   onRotateSelected: () => void;
+  onEditText: () => void;
   onExport: () => void;
   onReset: () => void;
 }
@@ -18,6 +19,7 @@ export function Toolbar({
   onAddFile,
   onRemoveSelected,
   onRotateSelected,
+  onEditText,
   onExport,
   onReset,
 }: ToolbarProps) {
@@ -45,6 +47,16 @@ export function Toolbar({
           event.target.value = "";
         }}
       />
+
+      <button
+        type="button"
+        onClick={onEditText}
+        disabled={isProcessing || selectedCount !== 1}
+        className="w-full rounded-md bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200 disabled:opacity-50"
+        title="Selecciona una sola página para editar su texto"
+      >
+        ✎ Editar texto
+      </button>
 
       <button
         type="button"

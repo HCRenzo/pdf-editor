@@ -17,6 +17,7 @@ interface PageGridProps {
   onReorder: (activeId: string, overId: string) => void;
   onToggleSelect: (id: string) => void;
   onRemove: (id: string) => void;
+  onEditText: (id: string) => void;
 }
 
 export function PageGrid({
@@ -26,6 +27,7 @@ export function PageGrid({
   onReorder,
   onToggleSelect,
   onRemove,
+  onEditText,
 }: PageGridProps) {
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 
@@ -49,6 +51,7 @@ export function PageGrid({
               selected={selectedIds.has(page.id)}
               onToggleSelect={onToggleSelect}
               onRemove={onRemove}
+              onEditText={onEditText}
             />
           ))}
         </div>
